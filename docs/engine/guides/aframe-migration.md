@@ -11,7 +11,7 @@ with the official A-Frame releases, so you can use new A-Frame versions as soon 
 and use the tools of the A-Frame ecosystem.
 
 The behaviors 8-Frame added are now handled by XRExtras, so most projects only need to replace the
-A-Frame script.
+8-Frame script with the A-Frame script and update XRExtras and the 8th Wall Engine.
 
 ## Requirements
 
@@ -150,5 +150,5 @@ To keep 8-Frame's behavior and open the page in Safari instead, add:
 
 8-Frame 1.5.0 is based on A-Frame 1.5.0. Moving to A-Frame 1.8.0 also brings the changes of A-Frame
 1.6.0, 1.7.0 and 1.8.0, and newer three.js versions. If your project has custom components or uses
-three.js directly, check the [A-Frame changelog](https://github.com/aframevr/aframe/blob/master/CHANGES.md)
+three.js directly, check the [A-Frame release notes](https://github.com/aframevr/aframe/releases)
 for breaking changes.
