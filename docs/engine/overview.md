@@ -14,7 +14,7 @@ If this is your first time working with 8th Wall, we strongly recommend starting
 ### Option 1: Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@2/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
 ```
 
 ### Option 2: npm
@@ -81,10 +81,11 @@ await XR8.loadChunk('slam')
 
 8th Wall can be integrated with your A-Frame project in a few easy steps:
 
-1. Include [A-Frame](https://aframe.io/) (1.8.0 or later) and [XRExtras](https://github.com/8thwall/8thwall/tree/main/packages/xrextras) in the `<head>` of your page, in this order. XRExtras makes the A-Frame scene wait for the 8th Wall Engine and disables A-Frame UI that 8th Wall replaces. If your project uses 8-Frame, see [Migrate from 8-Frame to A-Frame](/docs/engine/guides/aframe-migration).
+1. Include [A-Frame](https://aframe.io/) (1.8.0 or later), [XRExtras](https://github.com/8thwall/8thwall/tree/main/packages/xrextras) and the 8th Wall Engine in the `<head>` of your page, in this order. XRExtras makes the A-Frame scene wait for the 8th Wall Engine and disables A-Frame UI that 8th Wall replaces. If your project uses 8-Frame, see [Migrate from 8-Frame to A-Frame](/docs/engine/guides/aframe-migration).
 ```html
-<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@2/dist/xrextras.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@2/dist/xr.js" crossorigin="anonymous" async data-preload-chunks="slam"></script>
 ```
 2. Add the `xrconfig` component to your `<a-scene>`. See [documentation on xrconfig](/docs/api/engine/aframe/xrconfig/) for more details.
 3. Depending on the type of experience you want to develop, add one of the following components to your `<a-scene>`:

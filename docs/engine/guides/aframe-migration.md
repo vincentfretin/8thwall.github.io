@@ -37,7 +37,7 @@ Before:
 After:
 
 ```html
-<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js" crossorigin="anonymous"></script>
 ```
 
 Then delete the 8-Frame file from your project, for example
@@ -49,7 +49,7 @@ Load XRExtras 2 and the 8th Wall Engine 2, with XRExtras after A-Frame and befor
 Engine:
 
 ```html
-<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@2/dist/xrextras.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/landing-page@1/dist/landing-page.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@2/dist/xr.js" crossorigin="anonymous" async data-preload-chunks="slam"></script>
