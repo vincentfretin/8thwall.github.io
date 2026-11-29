@@ -87,7 +87,6 @@ vrPromptPrefix | `String` | `'or visit'` | Sets the text string for call to acti
   landing-page="mediaSrc: #myModel"
   xrextras-loading
   xrextras-runtime-error
-  renderer="colorManagement: true"
   xrweb>
 
   <!-- We can define assets here to be loaded when A-Frame initializes -->

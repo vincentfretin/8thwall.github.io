@@ -190,7 +190,6 @@ For example, part of your experience might no longer require the user to look at
     animationColor: #E86FFF;
     promptText: Look at the sky!;"
   ...
-  renderer="colorManagement: true"
 >
 ```
 
