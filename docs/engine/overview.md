@@ -87,7 +87,7 @@ await XR8.loadChunk('slam')
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@2/dist/xrextras.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@2/dist/xr.js" crossorigin="anonymous" async data-preload-chunks="slam"></script>
 ```
-2. Add the `xrconfig` component to your `<a-scene>`. See [documentation on xrconfig](/docs/api/engine/aframe/xrconfig/) for more details.
+2. Add the `xrconfig` component to your `<a-scene>`. See [documentation on xrconfig](/docs/api/engine/aframe/xrconfig/) for more details. The 8th Wall Engine removes A-Frame's `look-controls` and `wasd-controls` from your camera, and `xrconfig` replaces them: on desktop, move with WASD or the arrow keys and look around by dragging with the right mouse button or Ctrl + click.
 3. Depending on the type of experience you want to develop, add one of the following components to your `<a-scene>`:
 * **World Tracking & Image Targets**: `xrweb`. See [documentation on xrweb](/docs/api/engine/aframe/xrweb/) for more details.
 * **Face Effects**: `xrface`. See [documentation on xrface](/docs/api/engine/aframe/xrface/) for more details.
