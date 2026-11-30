@@ -17,7 +17,7 @@ The behaviors 8-Frame added are now handled by XRExtras, so most projects only n
 
 - A-Frame 1.8.0 or later.
 - XRExtras 2.0.0 or later.
-- 8th Wall Engine (`@8thwall/engine-binary`) 2.0.0 or later.
+- The open source 8th Wall Engine (`@8thwall/engine`) 1.0.0 or later.
 - XRExtras loaded after A-Frame and before your `<a-scene>` is added to the page, for example with
   regular `<script>` tags in the `<head>`. The scene can be in your HTML or added with JavaScript
   later, for example after `xrloaded`.
@@ -45,14 +45,16 @@ Then delete the 8-Frame file from your project, for example
 
 ### 2. Update XRExtras and the 8th Wall Engine
 
-Load XRExtras 2 and the 8th Wall Engine 2, with XRExtras after A-Frame and before the 8th Wall
-Engine:
+Load XRExtras 2 and the open source 8th Wall Engine (`@8thwall/engine`) 1, with XRExtras after
+A-Frame and before the 8th Wall Engine. The open source engine doesn't include SLAM: if your project
+uses world tracking, load the SLAM chunk of the 8th Wall Engine Binary (`@8thwall/engine-binary`)
+with `data-preload-chunks`, as below. For face effects, use `data-preload-chunks="face"`.
 
 ```html
 <script src="https://aframe.io/releases/1.8.0/aframe.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@2/dist/xrextras.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/landing-page@1/dist/landing-page.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@2/dist/xr.js" crossorigin="anonymous" async data-preload-chunks="slam"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine@1/dist/xr.js" crossorigin="anonymous" async data-preload-chunks="slam: https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr-slam.js"></script>
 ```
 
 ### 3. Update your light intensities
