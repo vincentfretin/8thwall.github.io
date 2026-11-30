@@ -11,15 +11,26 @@ If this is your first time working with 8th Wall, we strongly recommend starting
 
 ## Loading the Engine
 
+The 8th Wall Engine is open source (`@8thwall/engine`, MIT license). It includes Image Targets, Face
+Effects and Sky Effects, but not SLAM (World Tracking). For World Tracking, the engine loads the SLAM
+chunk of the 8th Wall Engine Binary (`@8thwall/engine-binary`), which is available through a
+limited-use license, see [License](/docs/engine/license).
+
 ### Option 1: Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam: https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr-slam.js"></script>
 ```
+
+Without World Tracking, for example for Image Targets only, use `data-preload-chunks="slam"`: the
+open source engine then loads its own `slam` chunk, which contains Image Targets. See
+[Preload Chunks](#preload).
 
 ### Option 2: npm
 
 ```bash
+npm install @8thwall/engine
+# Only for World Tracking:
 npm install @8thwall/engine-binary
 ```
 
@@ -29,9 +40,14 @@ You will need to copy the included artifacts into your dist folder, for example 
 new CopyWebpackPlugin({
   patterns: [
     {
-      from: 'node_modules/@8thwall/engine-binary/dist',
+      from: 'node_modules/@8thwall/engine/dist',
       to: 'external/xr',
-    }
+    },
+    // Only for World Tracking:
+    {
+      from: 'node_modules/@8thwall/engine-binary/dist',
+      to: 'external/xr-binary', // NOTE: Copied to a different path than @8thwall/engine
+    },
   ]
 })
 ```
@@ -39,31 +55,32 @@ new CopyWebpackPlugin({
 You can then load the SDK by adding the following to index.html:
 
 ```html
-<script src="./external/xr/xr.js" async data-preload-chunks="slam"></script>
+<script src="./external/xr/xr.js" async data-preload-chunks="slam: ./external/xr-binary/xr-slam.js"></script>
 ```
 
 When importing the package, you will get a simple helper for accessing XR8 once it is loaded. This promise will only resolve if the script tag is included in the HTML.
 
 ```js
-import {XR8Promise} from '@8thwall/engine-binary'
+import {XR8Promise} from '@8thwall/engine'
 
 XR8Promise.then((XR8) => XR8.XrController.configure({}))
 ```
 
-### Option 3: Full Download 
+### Option 3: Full Download
 
-1. Download the [8th Wall Engine Binary](https://8th.io/xrjs) and unzip it into your project folder
+1. Download the `dist` folder of the [@8thwall/engine](https://www.npmjs.com/package/@8thwall/engine) package into your project folder, for example by extracting the archive created by `npm pack @8thwall/engine`. For World Tracking, also download the [8th Wall Engine Binary](https://8th.io/xrjs).
 2. Add the 8th Wall Engine as a script tag to the `<head>` of your `index.html`.
 
 ```html
-<script async src="./path/to/xr.js" data-preload-chunks="slam"></script>
+<script async src="./path/to/xr.js" data-preload-chunks="slam: ./path/to/xr-binary/xr-slam.js"></script>
 ```
 
 ## Preload Chunks {#preload}
 
 The engine consists of two optional chunks, `slam`, and `face`. Depending on the type of experience you want to develop, you can add the `data-preload-chunks` attribute to the script tag:
 
-* **World Tracking & Image Targets**: `data-preload-chunks="slam"`
+* **World Tracking**: `data-preload-chunks="slam: <url of xr-slam.js>"`, the SLAM chunk of the 8th Wall Engine Binary, for example `slam: https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr-slam.js`. It also contains Image Targets.
+* **Image Targets**: `data-preload-chunks="slam"`
 * **Face Effects**: `data-preload-chunks="face"`
 * **Sky Effects**: no `data-preload-chunks` required
 
@@ -75,13 +92,15 @@ The engine consists of two optional chunks, `slam`, and `face`. Depending on the
 Alternatively, you can call `await XR8.loadChunk()` **before starting the engine** instead of adding the `data-preload-chunks` attribute to the script tag. For example:
 ```javascript
 await XR8.loadChunk('slam')
+// or, for World Tracking:
+await XR8.loadChunk({name: 'slam', url: 'https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr-slam.js'})
 ```
 
 ## A-Frame {#aframe}
 
 8th Wall can be integrated with your A-Frame project in a few easy steps:
 
-1. Include [A-Frame](https://aframe.io/) (1.8.0 or later), [XRExtras](https://github.com/8thwall/8thwall/tree/main/packages/xrextras) and the 8th Wall Engine in the `<head>` of your page, in this order. XRExtras makes the A-Frame scene wait for the 8th Wall Engine and disables A-Frame UI that 8th Wall replaces. Use the open source 8th Wall Engine (`@8thwall/engine`). It doesn't include SLAM: for world tracking, load the SLAM chunk of the 8th Wall Engine Binary with `data-preload-chunks` as below (see [License](/docs/engine/license)); for face effects, use `data-preload-chunks="face"`. If your project uses 8-Frame, see [Migrate from 8-Frame to A-Frame](/docs/engine/guides/aframe-migration).
+1. Include [A-Frame](https://aframe.io/) (1.8.0 or later), [XRExtras](https://github.com/8thwall/8thwall/tree/main/packages/xrextras) and the 8th Wall Engine in the `<head>` of your page, in this order. XRExtras makes the A-Frame scene wait for the 8th Wall Engine and disables A-Frame UI that 8th Wall replaces. The example below uses World Tracking, see [Loading the Engine](#loading-the-engine) and [Preload Chunks](#preload) for the other experiences. If your project uses 8-Frame, see [Migrate from 8-Frame to A-Frame](/docs/engine/guides/aframe-migration).
 ```html
 <script src="https://aframe.io/releases/1.8.0/aframe.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@2/dist/xrextras.js" crossorigin="anonymous"></script>
