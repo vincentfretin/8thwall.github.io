@@ -96,7 +96,6 @@ A-Frame.
 | Disables A-Frame's loading screen (`loading-screen`) | XRExtras shows its own loading screen (`xrextras-loading`). |
 | Disables the enter VR/AR buttons (`xr-mode-ui`) | The 8th Wall Engine starts the AR session itself, and shows its own enter button on headsets when needed. |
 | Disables A-Frame's motion permission dialog (`device-orientation-permission-ui`) | The 8th Wall Engine asks for the motion and camera permissions itself. |
-| Uses 8-Frame's defaults for the `shadow` shader: `opacity: 0.4` and `alphaToCoverage: false` | Your AR ground shadows look the same as with 8-Frame. See [AR shadows](#ar-shadows). |
 
 Don't add `loading-screen`, `xr-mode-ui` or `device-orientation-permission-ui` to your scene: they
 are not compatible with the 8th Wall Engine. On headsets, the 8th Wall Engine starts the WebXR
@@ -109,15 +108,18 @@ session itself and shows its own "Enter AR" or "Enter VR" button when needed.
 8-Frame added a `shadow` shader to show shadows on a transparent ground. A-Frame now has its own
 `shadow` shader, so `material="shader: shadow"` keeps working.
 
-:::note
-XRExtras changes two defaults of A-Frame's `shadow` shader to match 8-Frame, so they differ from
-stock A-Frame:
-- `opacity` is `0.4` (A-Frame: `0.5`).
-- `alphaToCoverage` is `false` (A-Frame: `true`). With alpha to coverage and antialiasing, which is
+A-Frame's `shadow` shader has different defaults than 8-Frame's:
+- `opacity` is `0.5` (8-Frame: `0.4`), so the shadow is a bit darker.
+- `alphaToCoverage` is `true` (8-Frame: `false`). With alpha to coverage and antialiasing, which is
   on by default on desktop, the shadow looks dithered instead of smooth.
 
-Values you set on the material, for example `material="shader: shadow; opacity: 0.6"`, are kept.
-:::
+To keep the look of your 8-Frame shadows, set both on the material:
+
+```html
+<a-plane rotation="-90 0 0" width="100" height="100" shadow
+  material="shader: shadow; opacity: 0.4; alphaToCoverage: false">
+</a-plane>
+```
 
 8-Frame's shadow shader also had a `color` property, which A-Frame's doesn't have: the shadow is
 always black, which was the default color.
