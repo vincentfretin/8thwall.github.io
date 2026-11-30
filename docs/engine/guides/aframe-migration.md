@@ -111,20 +111,19 @@ itself and shows its own "Enter AR" or "Enter VR" button when needed.
 ### AR shadows
 
 8-Frame added a `shadow` shader to show shadows on a transparent ground. A-Frame now has its own
-`shadow` shader, so `material="shader: shadow"` keeps working.
-
-A-Frame's `shadow` shader has different defaults than 8-Frame's:
-- `opacity` is `0.5` (8-Frame: `0.4`), so the shadow is a bit darker.
-- `alphaToCoverage` is `true` (8-Frame: `false`). With alpha to coverage and antialiasing, which is
-  on by default on desktop, the shadow looks dithered instead of smooth.
-
-To keep the look of your 8-Frame shadows, set both on the material:
+`shadow` shader, so `material="shader: shadow"` keeps working. We recommend using it with its
+defaults, which give a better shadow than the settings 8-Frame projects used:
 
 ```html
 <a-plane rotation="-90 0 0" width="100" height="100" shadow
-  material="shader: shadow; opacity: 0.4; alphaToCoverage: false">
+  material="shader: shadow">
 </a-plane>
 ```
+
+The material is transparent by default, so you can remove `transparent: true`, and an `opacity` you
+copied from an 8-Frame project. For reference, 8-Frame's shader used `opacity: 0.4` (A-Frame: `0.5`)
+and no alpha to coverage (A-Frame: `alphaToCoverage: true`): set
+`material="shader: shadow; opacity: 0.4; alphaToCoverage: false"` if you want the previous look.
 
 8-Frame's shadow shader also had a `color` property, which A-Frame's doesn't have: the shadow is
 always black, which was the default color.
