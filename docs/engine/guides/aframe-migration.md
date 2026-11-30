@@ -20,7 +20,8 @@ The behaviors 8-Frame added are now handled by XRExtras, so most projects only n
 - The open source 8th Wall Engine (`@8thwall/engine`) 1.0.0 or later.
 - XRExtras loaded after A-Frame and before your `<a-scene>` is added to the page, for example with
   regular `<script>` tags in the `<head>`. The scene can be in your HTML or added with JavaScript
-  later, for example after `xrloaded`.
+  later. On iOS, A-Frame's motion permission dialog can show on a scene added later: add
+  `device-orientation-permission-ui="enabled: false"` to it.
 
 ## Update your project
 
@@ -90,18 +91,20 @@ to try it on a phone.
 
 When XRExtras is loaded, it applies the following to your 8th Wall scene (an `<a-scene>` with an
 `xrweb`, `xrface`, `xrlayers` or `xrconfig` attribute). 8-Frame used to do the same by modifying
-A-Frame.
+A-Frame. Other scenes on the page are not changed.
 
 | Behavior | Why |
 |---|---|
-| Waits for the 8th Wall Engine to load before starting the scene | The engine is loaded with `async` and registers its A-Frame components (`xrweb`, `xrface`, ...) when it is ready. XRExtras adds an `<xrextras-wait-for-xr8>` element to your scene, which holds the scene start until then. |
-| Disables A-Frame's loading screen (`loading-screen`) | XRExtras shows its own loading screen (`xrextras-loading`). |
+| Waits for the 8th Wall Engine to load before starting the scene | The engine is loaded with `async` and registers its A-Frame components (`xrweb`, `xrface`, ...) when it is ready. XRExtras adds an `<xrextras-wait-for-xr8>` element to your scene, and to its entities with `xrlayerscene` (entities are initialized before the scene), which holds them until then. |
 | Disables the enter VR/AR buttons (`xr-mode-ui`) | The 8th Wall Engine starts the AR session itself, and shows its own enter button on headsets when needed. |
 | Disables A-Frame's motion permission dialog (`device-orientation-permission-ui`) | The 8th Wall Engine asks for the motion and camera permissions itself. |
+| Disables A-Frame's loading screen (`loading-screen`), only if the scene has `xrextras-loading` or `xrextras-start-flow` | XRExtras shows its own loading screen. |
 
-Don't add `loading-screen`, `xr-mode-ui` or `device-orientation-permission-ui` to your scene: they
-are not compatible with the 8th Wall Engine. On headsets, the 8th Wall Engine starts the WebXR
-session itself and shows its own "Enter AR" or "Enter VR" button when needed.
+A value set on your scene is kept.
+
+Don't enable `xr-mode-ui` or `device-orientation-permission-ui` on your 8th Wall scene: they are not
+compatible with the 8th Wall Engine. On headsets, the 8th Wall Engine starts the WebXR session
+itself and shows its own "Enter AR" or "Enter VR" button when needed.
 
 ## Differences you may notice
 
